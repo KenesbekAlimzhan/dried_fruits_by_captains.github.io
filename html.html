@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a06" />
+  <meta name="description" content="Фруктиси — фруктовые чипсы из натуральных фруктов. Без сахара, без масла, только хруст и вкус." />
+  <title>Фруктиси — Хрустящая природа в кармане</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FRUIT CANVAS — fixed behind everything -->
+  <canvas class="fruit-canvas" id="fruitCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="header" id="header">
+    <div class="header__inner">
+
+      <a href="#" class="header__logo logo" aria-label="Фруктиси — на главную">
+        <svg class="logo__icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" fill="#c8f031"/>
+          <circle cx="22" cy="22" r="12" fill="#0a0a06"/>
+          <circle cx="22" cy="22" r="5"  fill="#c8f031"/>
+          <line x1="22" y1="2"  x2="22" y2="42" stroke="#c8f031" stroke-width="1.2" opacity="0.3"/>
+          <line x1="2"  y1="22" x2="42" y2="22" stroke="#c8f031" stroke-width="1.2" opacity="0.3"/>
+          <line x1="8"  y1="8"  x2="36" y2="36" stroke="#c8f031" stroke-width="1.2" opacity="0.3"/>
+          <line x1="36" y1="8"  x2="8"  y2="36" stroke="#c8f031" stroke-width="1.2" opacity="0.3"/>
+          <circle cx="15" cy="15" r="2" fill="#ff6b1a"/>
+          <circle cx="29" cy="15" r="2" fill="#ff6b1a"/>
+          <circle cx="15" cy="29" r="2" fill="#ff6b1a"/>
+          <circle cx="29" cy="29" r="2" fill="#ff6b1a"/>
+          <path d="M22 2 C22 2 26.5 7 22 12 C17.5 7 22 2 22 2Z" fill="#22c55e"/>
+        </svg>
+        <span class="logo__wordmark">
+          <span class="logo__word--white">Фрукти</span><span class="logo__word--lime">си</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#about"    class="nav__link">О нас</a>
+        <a href="#flavours" class="nav__link">Вкусы</a>
+        <a href="#process"  class="nav__link">Процесс</a>
+        <a href="#contact"  class="nav__link">Контакты</a>
+      </nav>
+
+      <a href="#contact" class="header__cta btn btn--lime">Попробовать</a>
+
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav">
+      <a href="#about"    class="mobile-menu__link">О нас</a>
+      <a href="#flavours" class="mobile-menu__link">Вкусы</a>
+      <a href="#process"  class="mobile-menu__link">Процесс</a>
+      <a href="#contact"  class="mobile-menu__link">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn btn--lime mobile-menu__cta">Попробовать 🍊</a>
+  </div>
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main class="main">
+
+    <!-- ─── HERO ─────────────────────────────────────────────── -->
+    <section class="hero" id="hero">
+      <div class="hero__content">
+
+        <p class="hero__eyebrow reveal">
+          <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+          100% натурально · Без сахара · Без масла · Один ингредиент
+        </p>
+
+        <h1 class="hero__title">
+          <span class="hero__title-line">
+            <span class="hero__title-inner" style="--d:.3s">Хрустящая</span>
+          </span>
+          <span class="hero__title-line hero__title-line--accent">
+            <span class="hero__title-inner" style="--d:.48s">Природа</span>
+          </span>
+          <span class="hero__title-line">
+            <span class="hero__title-inner" style="--d:.64s">в&nbsp;кармане</span>
+          </span>
+        </h1>
+
+        <p class="hero__sub reveal" style="--d:.85s">
+          Фруктиси — фруктовые чипсы из одного ингредиента: настоящего спелого фрукта. Сушим при низкой температуре, сохраняем витамины, цвет и аромат. Никакого масла, никакого сахара — только чистый хруст природы.
+        </p>
+
+        <div class="hero__actions reveal" style="--d:1.05s">
+          <a href="#flavours" class="btn btn--lime btn--lg">
+            Смотреть вкусы
+            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#about" class="btn btn--ghost btn--lg">Наша история</a>
+        </div>
+
+        <div class="hero__badges reveal" style="--d:1.25s">
+          <span class="hero__badge">🏆 Лучший снек 2024</span>
+          <span class="hero__badge">🌿 Веган</span>
+          <span class="hero__badge">🚫 Без глютена</span>
+          <span class="hero__badge">⭐ 4.9 / 5</span>
+        </div>
+
+      </div>
+
+      <div class="hero__stickers" aria-hidden="true">
+        <span class="sticker sticker--1">🥭</span>
+        <span class="sticker sticker--2">🍓</span>
+        <span class="sticker sticker--3">🥝</span>
+        <span class="sticker sticker--4">🍍</span>
+        <span class="sticker sticker--5">🍉</span>
+        <span class="sticker sticker--6">🍌</span>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <div class="hero__scroll-pill"><div class="hero__scroll-dot"></div></div>
+        <span class="hero__scroll-label">скролл</span>
+      </div>
+    </section>
+
+    <!-- ─── MARQUEE ───────────────────────────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">🥭 Манго</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍓 Клубника</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🥝 Киви</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍍 Ананас</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍉 Арбуз</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍌 Банан</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍊 Апельсин</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍒 Вишня</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍐 Груша</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍇 Виноград</span><span class="marquee__sep">✦</span>
+        <!-- duplicate -->
+        <span class="marquee__item">🥭 Манго</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍓 Клубника</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🥝 Киви</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍍 Ананас</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍉 Арбуз</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍌 Банан</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍊 Апельсин</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍒 Вишня</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍐 Груша</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">🍇 Виноград</span><span class="marquee__sep">✦</span>
+      </div>
+    </div>
+
+    <!-- ─── ABOUT ─────────────────────────────────────────────── -->
+    <section class="about section" id="about">
+      <div class="about__inner container">
+
+        <div class="about__text-col">
+          <span class="section-label reveal">О продукте</span>
+          <h2 class="section-title reveal" style="--d:.1s">
+            Настоящий фрукт.<br><em>Настоящий вкус.</em>
+          </h2>
+          <p class="about__lead reveal" style="--d:.15s">
+            Мы основали Фруктиси с одной простой идеей: снек должен быть честным.
+          </p>
+          <p class="about__body reveal" style="--d:.2s">
+            Большинство «фруктовых» снеков — это сахар, крахмал и ароматизаторы с капелькой концентрата. Мы решили иначе: берём целые спелые фрукты, нарезаем тонкими слайсами и сушим в дегидраторах при 45–55°C. Витамины остаются на месте, цвет — насыщенным, вкус — максимально близким к свежему.
+          </p>
+          <p class="about__body reveal" style="--d:.25s">
+            Состав на упаковке — одно слово. Например: <strong class="about__highlight">«Манго»</strong>. Больше ничего.
+          </p>
+
+          <ul class="about__perks reveal" style="--d:.3s">
+            <li class="about__perk">
+              <span class="about__perk-icon" aria-hidden="true">🚫</span>
+              <div>
+                <strong>Ноль добавленного сахара</strong>
+                <p>Только природная фруктоза — такая же, как в свежем фрукте.</p>
+              </div>
+            </li>
+            <li class="about__perk">
+              <span class="about__perk-icon" aria-hidden="true">🌿</span>
+              <div>
+                <strong>Один ингредиент — сам фрукт</strong>
+                <p>Никаких консервантов, красителей и ароматизаторов.</p>
+              </div>
+            </li>
+            <li class="about__perk">
+              <span class="about__perk-icon" aria-hidden="true">⚡</span>
+              <div>
+                <strong>Богато клетчаткой и витаминами</strong>
+                <p>Сохраняем до 90% нутриентов свежего фрукта при сушке.</p>
+              </div>
+            </li>
+            <li class="about__perk">
+              <span class="about__perk-icon" aria-hidden="true">🌍</span>
+              <div>
+                <strong>Ответственное производство</strong>
+                <p>Работаем с местными фермами, упаковка из переработанных материалов.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about__visual-col">
+          <div class="about__card reveal" style="--d:.2s">
+            <div class="about__card-glow" aria-hidden="true"></div>
+            <span class="about__card-emoji" aria-hidden="true">🍊</span>
+            <p class="about__card-tagline">Один фрукт. Ноль компромиссов.</p>
+            <span class="about__card-badge">Без масла!</span>
+            <div class="about__stats-row">
+              <div class="stat">
+                <span class="stat__num">0%</span>
+                <span class="stat__lbl">Сахар</span>
+              </div>
+              <div class="stat">
+                <span class="stat__num">12+</span>
+                <span class="stat__lbl">Вкусов</span>
+              </div>
+              <div class="stat">
+                <span class="stat__num">1</span>
+                <span class="stat__lbl">Ингредиент</span>
+              </div>
+            </div>
+            <p class="about__card-quote">
+              «Я перестала брать шоколадку в дорогу — теперь только Фруктиси!»
+              <em>— Мария К., постоянная клиентка</em>
+            </p>
+          </div>
+
+          <div class="about__mini-card reveal" style="--d:.35s">
+            <span class="about__mini-icon" aria-hidden="true">🏭</span>
+            <div>
+              <strong>Производство в России</strong>
+              <p>Наш завод в Томске по идее, но можем переехать и жить рядом с лучшими фруктовыми хозяйствами страны.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── FLAVOURS ──────────────────────────────────────────── -->
+    <section class="flavours section" id="flavours">
+      <div class="container">
+        <div class="flavours__header">
+          <span class="section-label reveal">Ассортимент</span>
+          <h2 class="section-title reveal" style="--d:.1s">12 вкусов — <em>выбери свой</em></h2>
+          <p class="flavours__sub reveal" style="--d:.2s">Каждый пакет — это целый фрукт в хрустящей форме. Попробуй все и найди любимый.</p>
+        </div>
+
+        <div class="flavours__grid">
+
+          <article class="flavour-card flavour-card--mango reveal">
+            <div class="flavour-card__glow" aria-hidden="true"></div>
+            <span class="flavour-card__emoji" aria-hidden="true">🥭</span>
+            <h3 class="flavour-card__name">Манго</h3>
+            <p class="flavour-card__desc">Тропическая сладость с кислинкой. Один укус — и ты на берегу Индийского океана. Богат витамином C и бета-каротином.</p>
+            <div class="flavour-card__footer">
+              <span class="flavour-card__badge">Хит продаж</span>
+              <span class="flavour-card__cal">65 ккал / 20 г</span>
+            </div>
+          </article>
+
+          <article class="flavour-card flavour-card--strawberry reveal" style="--d:.08s">
+            <div class="flavour-card__glow" aria-hidden="true"></div>
+            <span class="flavour-card__emoji" aria-hidden="true">🍓</span>
+            <h3 class="flavour-card__name">Клубника</h3>
+            <p class="flavour-card__desc">Нежный летний аромат и ягодная кислинка в каждом чипсе. Идеально с кофе или как перекус после тренировки.</p>
+            <div class="flavour-card__footer">
+              <span class="flavour-card__badge">Летний хит</span>
+              <span class="flavour-card__cal">58 ккал / 20 г</span>
+            </div>
+          </article>
+
+          <article class="flavour-card flavour-card--kiwi reveal" style="--d:.16s">
+            <div class="flavour-card__glow" aria-hidden="true"></div>
+            <span class="flavour-card__emoji" aria-hidden="true">🥝</span>
+            <h3 class="flavour-card__name">Киви</h3>
+            <p class="flavour-card__desc">Зелёный взрыв с кислинкой и лёгкой пряностью. Рекордсмен по витамину C — больше, чем в апельсине!</p>
+            <div class="flavour-card__footer">
+              <span class="flavour-card__badge">Экзотика</span>
+              <span class="flavour-card__cal">62 ккал / 20 г</span>
+            </div>
+          </article>
+
+          <article class="flavour-card flavour-card--pineapple reveal" style="--d:.24s">
+            <div class="flavour-card__glow" aria-hidden="true"></div>
+            <span class="flavour-card__emoji" aria-hidden="true">🍍</span>
+            <h3 class="flavour-card__name">Ананас</h3>
+            <p class="flavour-card__desc">Сочный тропический вкус с пряной ноткой бромелина. Помогает пищеварению и заряжает энергией.</p>
+            <div class="flavour-card__footer">
+              <span class="flavour-card__badge">Тропик</span>
+              <span class="flavour-card__cal">70 ккал / 20 г</span>
+            </div>
+          </article>
+
+          <article class="flavour-card flavour-card--watermelon reveal" style="--d:.08s">
+            <div class="flavour-card__glow" aria-hidden="true"></div>
+            <span class="flavour-card__emoji" aria-hidden="true">🍉</span>
+            <h3 class="flavour-card__name">Арбуз</h3>
+            <p class="flavour-card__desc">Освежающий летний вкус в хрустящей форме. Содержит ликопин — мощный антиоксидант для сияния кожи.</p>
+            <div class="flavour-card__footer">
+              <span class="flavour-card__badge">Освежение</span>
+              <span class="flavour-card__cal">52 ккал / 20 г</span>
+            </div>
+          </article>
+
+          <article class="flavour-card flavour-card--banana reveal" style="--d:.16s">
+            <div class="flavour-card__glow" aria-hidden="true"></div>
+            <span class="flavour-card__emoji" aria-hidden="true">🍌</span>
+            <h3 class="flavour-card__name">Банан</h3>
+            <p class="flavour-card__desc">Кремовая нежность и натуральная карамельная сладость. Кладезь калия — лучший перекус перед тренировкой.</p>
+            <div class="flavour-card__footer">
+              <span class="flavour-card__badge">Классика</span>
+              <span class="flavour-card__cal">82 ккал / 20 г</span>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="flavours__note reveal">
+          🍒 А ещё: Вишня, Груша, Апельсин, Персик, Черника и Яблоко — спрашивайте в магазине!
+        </p>
+      </div>
+    </section>
+
+    <!-- ─── PROCESS ───────────────────────────────────────────── -->
+    <section class="process section" id="process">
+      <div class="container">
+        <div class="process__header">
+          <span class="section-label reveal">Как мы это делаем</span>
+          <h2 class="section-title reveal" style="--d:.1s">От сада до <em>хруста</em></h2>
+          <p class="process__sub reveal" style="--d:.2s">Наш процесс намеренно медленный и бережный — только так можно сохранить настоящий вкус фрукта.</p>
+        </div>
+
+        <ol class="process__steps">
+          <li class="process-step reveal">
+            <div class="process-step__head">
+              <div class="process-step__circle"><span class="process-step__num">01</span></div>
+              <span class="process-step__emoji" aria-hidden="true">🌳</span>
+            </div>
+            <h3 class="process-step__title">Отбор урожая</h3>
+            <p class="process-step__text">Работаем только с проверенными фермами в Средней Азии. Каждую партию оцениваем вручную: только фрукты в пик спелости. Незрелые или переспелые — отбраковываются. Никаких исключений.</p>
+          </li>
+          <li class="process-step reveal" style="--d:.1s">
+            <div class="process-step__head">
+              <div class="process-step__circle"><span class="process-step__num">02</span></div>
+              <span class="process-step__emoji" aria-hidden="true">🔪</span>
+            </div>
+            <h3 class="process-step__title">Мойка и нарезка</h3>
+            <p class="process-step__text">Фрукты тщательно промываются без химических средств и нарезаются на слайсы 3–5 мм. Именно эта толщина даёт тот самый хруст: не хрупкий и не жёсткий. Форму нарезки мы разрабатывали полгода.</p>
+          </li>
+          <li class="process-step reveal" style="--d:.2s">
+            <div class="process-step__head">
+              <div class="process-step__circle"><span class="process-step__num">03</span></div>
+              <span class="process-step__emoji" aria-hidden="true">🌬️</span>
+            </div>
+            <h3 class="process-step__title">Дегидратация</h3>
+            <p class="process-step__text">Слайсы сушатся при 45–55°C в течение 8–14 часов. Низкая температура принципиально важна: она сохраняет витамины, ферменты и природный цвет. Никакой жарки, никаких сублиматов.</p>
+          </li>
+          <li class="process-step reveal" style="--d:.3s">
+            <div class="process-step__head">
+              <div class="process-step__circle"><span class="process-step__num">04</span></div>
+              <span class="process-step__emoji" aria-hidden="true">🧪</span>
+            </div>
+            <h3 class="process-step__title">Контроль качества</h3>
+            <p class="process-step__text">Готовые чипсы проходят лабораторный контроль: влажность, микробиология, соответствие ГОСТ. Каждая партия сертифицирована. Если хоть один показатель не в норме — партия не выходит в продажу.</p>
+          </li>
+        </ol>
+
+        <div class="process__callout reveal">
+          <span class="process__callout-icon" aria-hidden="true">📋</span>
+          <p><strong>Сертифицировано:</strong> ГОСТ Р · ISO 22000 · Органик-сертификат (в процессе). Вся документация — по запросу.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CTA BANNER ────────────────────────────────────────── -->
+    <section class="cta-banner section">
+      <div class="cta-banner__inner container">
+        <div class="cta-banner__text">
+          <h2 class="cta-banner__title reveal">
+            Попробуй.<br><em>Похрусти.</em><br>Влюбись.
+          </h2>
+          <p class="cta-banner__sub reveal" style="--d:.15s">
+            Закажи пробный набор — все 6 вкусов в одной коробке. Бесплатная доставка при заказе от 800 рублей. Первый заказ — скидка 15% по промокоду <strong class="cta-banner__promo">Роман</strong>.
+          </p>
+          <div class="cta-banner__actions reveal" style="--d:.3s">
+            <a href="#contact" class="btn btn--lime btn--lg">
+              Заказать пробник
+              <svg class="btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+          <p class="cta-banner__micro reveal" style="--d:.45s">🚚 Доставка хз сколько дня &nbsp;·&nbsp; 🔄 Возврата нет, но так 14 дней &nbsp;·&nbsp; ⭐ покачтонет/5 на Яндекс.Маркете</p>
+        </div>
+        <div class="cta-banner__visual" aria-hidden="true">
+          <div class="cta-banner__fruit-grid">
+            <span class="cta-banner__fruit cta-banner__fruit--a">🥭</span>
+            <span class="cta-banner__fruit cta-banner__fruit--b">🍓</span>
+            <span class="cta-banner__fruit cta-banner__fruit--c">🍍</span>
+            <span class="cta-banner__fruit cta-banner__fruit--d">🥝</span>
+            <span class="cta-banner__fruit cta-banner__fruit--e">🍉</span>
+            <span class="cta-banner__fruit cta-banner__fruit--f">🍌</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────────────────── -->
+    <section class="contact section" id="contact">
+      <div class="contact__inner container">
+
+        <div class="contact__info">
+          <span class="section-label reveal">Контакты</span>
+          <h2 class="section-title reveal" style="--d:.1s">Напиши<br><em>нам</em></h2>
+          <p class="contact__body reveal" style="--d:.15s">
+            Хочешь стать дистрибьютором или оптовым покупателем? Или просто хочешь поделиться любовью к хрусту? Мы читаем каждое сообщение и отвечаем в течение одного рабочего дня.
+          </p>
+
+          <ul class="contact__details reveal" style="--d:.2s">
+            <li class="contact__detail">
+              <span class="contact__detail-icon" aria-hidden="true">📧</span>
+              <a href="mailto:hello@fruktisi.ru">hello@fruktisi.ru</a>
+            </li>
+            <li class="contact__detail">
+              <span class="contact__detail-icon" aria-hidden="true">📞</span>
+              <div>
+                <a href="tel:+78001234567">8 800 123-45-67</a>
+                <small>бесплатно по РФ</small>
+              </div>
+            </li>
+            <li class="contact__detail">
+              <span class="contact__detail-icon" aria-hidden="true">📍</span>
+              <span>Томск, ул.Пушкина, д.Колотушкина</span>
+            </li>
+          </ul>
+
+          <div class="contact__socials reveal" style="--d:.25s">
+            <a href="#" class="contact__social" aria-label="Instagram">📸</a>
+            <a href="#" class="contact__social" aria-label="Telegram">✈️</a>
+            <a href="#" class="contact__social" aria-label="ВКонтакте">💬</a>
+            <a href="#" class="contact__social" aria-label="TikTok">🎵</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" style="--d:.15s" id="contactForm" novalidate>
+          <h3 class="contact-form__title">Отправить сообщение</h3>
+          <p class="contact-form__sub">Ответим в течение одного рабочего дня</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="nameField">Имя *</label>
+              <input class="form-input" id="nameField" type="text" placeholder="Роман Макаров" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phoneField">Телефон</label>
+              <input class="form-input" id="phoneField" type="tel" placeholder="+7 (999) 123-45-67" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="emailField">Email *</label>
+            <input class="form-input" id="emailField" type="email" placeholder="RomanXinstasamka@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="subjectField">Тема обращения</label>
+            <select class="form-input form-select" id="subjectField">
+              <option value="" disabled selected>Выберите тему...</option>
+              <option value="order">Заказ / доставка</option>
+              <option value="wholesale">Оптовые поставки</option>
+              <option value="partner">Партнёрство</option>
+              <option value="feedback">Отзыв о продукте</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="msgField">Сообщение *</label>
+            <textarea class="form-textarea" id="msgField" placeholder="Привет! Хочу узнать про оптовые условия..." required></textarea>
+          </div>
+
+          <div class="form-group form-group--checkbox">
+            <label class="form-checkbox" for="consentCheck">
+              <input type="checkbox" id="consentCheck" required />
+              <span class="form-checkbox__box" aria-hidden="true"></span>
+              <span class="form-checkbox__label">Согласен с <a href="#">политикой конфиденциальности</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--lime form-submit">
+            Отправить
+            <svg class="btn__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===========================================================
+FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="footer__top container">
+      <div class="footer__brand">
+        <a href="#" class="logo footer__logo">
+          <svg class="logo__icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="20" fill="#c8f031"/>
+            <circle cx="22" cy="22" r="12" fill="#0a0a06"/>
+            <circle cx="22" cy="22" r="5"  fill="#c8f031"/>
+            <line x1="22" y1="2"  x2="22" y2="42" stroke="#c8f031" stroke-width="1.2" opacity="0.3"/>
+            <line x1="2"  y1="22" x2="42" y2="22" stroke="#c8f031" stroke-width="1.2" opacity="0.3"/>
+            <line x1="8"  y1="8"  x2="36" y2="36" stroke="#c8f031" stroke-width="1.2" opacity="0.3"/>
+            <line x1="36" y1="8"  x2="8"  y2="36" stroke="#c8f031" stroke-width="1.2" opacity="0.3"/>
+            <circle cx="15" cy="15" r="2" fill="#ff6b1a"/>
+            <circle cx="29" cy="15" r="2" fill="#ff6b1a"/>
+            <circle cx="15" cy="29" r="2" fill="#ff6b1a"/>
+            <circle cx="29" cy="29" r="2" fill="#ff6b1a"/>
+            <path d="M22 2 C22 2 26.5 7 22 12 C17.5 7 22 2 22 2Z" fill="#22c55e"/>
+          </svg>
+          <span class="logo__wordmark">
+            <span class="logo__word--white">Фрукти</span><span class="logo__word--lime">си</span>
+          </span>
+        </a>
+        <p class="footer__tagline">Хрустящая природа в кармане.<br>Один ингредиент. Максимум вкуса.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social" aria-label="Instagram">📸</a>
+          <a href="#" class="footer__social" aria-label="Telegram">✈️</a>
+          <a href="#" class="footer__social" aria-label="ВКонтакте">💬</a>
+          <a href="#" class="footer__social" aria-label="TikTok">🎵</a>
+        </div>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4 class="footer__col-title">Продукты</h4>
+          <ul class="footer__links">
+            <li><a href="#flavours" class="footer__link">Манго</a></li>
+            <li><a href="#flavours" class="footer__link">Клубника</a></li>
+            <li><a href="#flavours" class="footer__link">Киви</a></li>
+            <li><a href="#flavours" class="footer__link">Ананас</a></li>
+            <li><a href="#flavours" class="footer__link">Все 12 вкусов →</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Компания</h4>
+          <ul class="footer__links">
+            <li><a href="#about"   class="footer__link">О нас</a></li>
+            <li><a href="#process" class="footer__link">Производство</a></li>
+            <li><a href="#"        class="footer__link">Пресса</a></li>
+            <li><a href="#"        class="footer__link">Вакансии</a></li>
+            <li><a href="#contact" class="footer__link">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Покупателям</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Доставка</a></li>
+            <li><a href="#" class="footer__link">Оплата</a></li>
+            <li><a href="#" class="footer__link">Возврат</a></li>
+            <li><a href="#" class="footer__link">Оптовые заказы</a></li>
+            <li><a href="#" class="footer__link">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom container">
+      <p class="footer__copy">© 2025 Фруктиси — хрустим с любовью 🍊</p>
+      <nav class="footer__legal">
+        <a href="#" class="footer__legal-link">Политика конфиденциальности</a>
+        <a href="#" class="footer__legal-link">Условия использования</a>
+        <a href="#" class="footer__legal-link">Оферта</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
